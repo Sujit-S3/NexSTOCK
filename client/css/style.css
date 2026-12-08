@@ -1,0 +1,326 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--nx-font-body);
+  background-color: var(--nx-bg-body);
+  background-image: var(--nx-gradient-ambient);
+  background-attachment: fixed;
+  color: var(--nx-text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--nx-font-heading);
+  letter-spacing: -0.02em;
+  color: var(--nx-text-primary);
+}
+
+a {
+  color: var(--nx-emerald);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--nx-mint);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--nx-radius-sm);
+  background: var(--nx-emerald);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Sidebar */
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--nx-sidebar-width);
+  background: var(--nx-bg-surface);
+  border-right: 1px solid var(--nx-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 1040;
+  transition: width 0.22s ease, transform 0.25s ease;
+}
+
+.app-shell.sidebar-collapsed .app-sidebar {
+  width: var(--nx-sidebar-collapsed);
+}
+
+.sidebar-brand {
+  height: var(--nx-topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--nx-border);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--nx-text-primary);
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--nx-font-heading);
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.1;
+  color: var(--nx-text-primary);
+}
+
+.brand-tagline {
+  font-size: 0.7rem;
+  color: var(--nx-emerald);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell.sidebar-collapsed .brand-text,
+.app-shell.sidebar-collapsed .nav-section-label,
+.app-shell.sidebar-collapsed .nav-label,
+.app-shell.sidebar-collapsed .nav-badge,
+.app-shell.sidebar-collapsed .sidebar-footer-card {
+  display: none;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nx-text-muted);
+  padding: 12px 12px 4px;
+}
+
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--nx-radius-md);
+  color: var(--nx-text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  white-space: nowrap;
+}
+
+.nav-item-link i {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+}
+
+.nav-item-link:hover {
+  background: var(--nx-bg-subtle);
+  color: var(--nx-text-primary);
+}
+
+.nav-item-link.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(110, 231, 183, 0.08));
+  color: var(--nx-emerald);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.25);
+  font-weight: 600;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--nx-warning);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--nx-border);
+}
+
+.sidebar-footer-card {
+  padding: 12px;
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-bg-elevated);
+  border: 1px solid var(--nx-border);
+  font-size: 0.78rem;
+}
+
+/* Workspace */
+.app-workspace {
+  flex: 1;
+  margin-left: var(--nx-sidebar-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.22s ease;
+}
+
+.app-shell.sidebar-collapsed .app-workspace {
+  margin-left: var(--nx-sidebar-collapsed);
+}
+
+/* Topbar */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: var(--nx-topbar-height);
+  background: var(--nx-bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nx-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-title-group {
+  min-width: 0;
+}
+
+.topbar-page-title {
+  font-family: var(--nx-font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-breadcrumb {
+  font-size: 0.75rem;
+  color: var(--nx-text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 24px;
+  min-width: 0;
+}
+
+.page-container {
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+/* Footer */
+.app-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--nx-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--nx-text-muted);
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--nx-emerald);
+  box-shadow: 0 0 8px var(--nx-emerald);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Focus rings for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--nx-emerald);
+  outline-offset: 2px;
+}

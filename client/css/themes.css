@@ -1,0 +1,84 @@
+:root {
+  /* Core Brand Palette */
+  --nx-graphite: #0D1117;
+  --nx-emerald: #10B981;
+  --nx-emerald-hover: #059669;
+  --nx-mint: #6EE7B7;
+  --nx-ivory: #F8FAFC;
+  --nx-slate: #64748B;
+
+  /* Semantic Status Colors */
+  --nx-success: #10B981;
+  --nx-warning: #F59E0B;
+  --nx-danger: #EF4444;
+  --nx-info: #3B82F6;
+
+  /* Typography & Radii */
+  --nx-font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nx-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nx-radius-sm: 8px;
+  --nx-radius-md: 12px;
+  --nx-radius-lg: 16px;
+  --nx-radius-xl: 20px;
+
+  /* Layout */
+  --nx-sidebar-width: 268px;
+  --nx-sidebar-collapsed: 78px;
+  --nx-topbar-height: 68px;
+}
+
+/* Dark Theme (Default Enterprise Graphite) */
+[data-theme='dark'] {
+  --nx-bg-body: #090D12;
+  --nx-bg-surface: #0D1117;
+  --nx-bg-elevated: #141B24;
+  --nx-bg-glass: rgba(20, 27, 36, 0.78);
+  --nx-bg-subtle: rgba(148, 163, 184, 0.08);
+  --nx-bg-hover: rgba(16, 185, 129, 0.1);
+
+  --nx-border: rgba(148, 163, 184, 0.16);
+  --nx-border-strong: rgba(148, 163, 184, 0.28);
+
+  --nx-text-primary: #F8FAFC;
+  --nx-text-secondary: #94A3B8;
+  --nx-text-muted: #64748B;
+
+  --nx-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --nx-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --nx-shadow-glow: 0 0 0 1px rgba(16, 185, 129, 0.2), 0 12px 28px rgba(16, 185, 129, 0.12);
+
+  --nx-gradient-ambient: radial-gradient(
+      900px 500px at 8% -5%,
+      rgba(16, 185, 129, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(700px 420px at 95% 5%, rgba(110, 231, 183, 0.07), transparent 55%);
+}
+
+/* Light Theme (Crisp Enterprise Ivory) */
+[data-theme='light'] {
+  --nx-bg-body: #F1F5F9;
+  --nx-bg-surface: #FFFFFF;
+  --nx-bg-elevated: #F8FAFC;
+  --nx-bg-glass: rgba(255, 255, 255, 0.85);
+  --nx-bg-subtle: rgba(15, 23, 42, 0.04);
+  --nx-bg-hover: rgba(16, 185, 129, 0.08);
+
+  --nx-border: rgba(15, 23, 42, 0.1);
+  --nx-border-strong: rgba(15, 23, 42, 0.2);
+
+  --nx-text-primary: #0D1117;
+  --nx-text-secondary: #475569;
+  --nx-text-muted: #64748B;
+
+  --nx-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nx-shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+  --nx-shadow-glow: 0 0 0 1px rgba(16, 185, 129, 0.2), 0 10px 24px rgba(16, 185, 129, 0.12);
+
+  --nx-gradient-ambient: radial-gradient(
+      900px 500px at 10% -10%,
+      rgba(16, 185, 129, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(700px 420px at 90% 0%, rgba(110, 231, 183, 0.12), transparent 55%);
+}

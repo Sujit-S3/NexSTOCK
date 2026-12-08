@@ -1,0 +1,429 @@
+/* Glass Cards & Enterprise Surfaces */
+.nx-card {
+  background: var(--nx-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-lg);
+  box-shadow: var(--nx-shadow-sm);
+  padding: 20px;
+}
+
+.nx-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.nx-card-title {
+  font-family: var(--nx-font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.nx-card-subtitle {
+  font-size: 0.82rem;
+  color: var(--nx-text-secondary);
+  margin: 2px 0 0;
+}
+
+/* Buttons */
+.btn-nx-primary {
+  background: linear-gradient(135deg, var(--nx-emerald), #059669);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--nx-radius-sm);
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+.btn-nx-primary:hover:not(:disabled) {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+}
+
+.btn-nx-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-nx-secondary {
+  background: var(--nx-bg-elevated);
+  color: var(--nx-text-primary);
+  border: 1px solid var(--nx-border-strong);
+  border-radius: var(--nx-radius-sm);
+  padding: 8px 14px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-nx-secondary:hover:not(:disabled) {
+  background: var(--nx-bg-hover);
+  border-color: var(--nx-emerald);
+  color: var(--nx-text-primary);
+}
+
+.btn-nx-danger {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: var(--nx-radius-sm);
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-nx-danger:hover:not(:disabled) {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--nx-radius-sm);
+  border: 1px solid var(--nx-border);
+  background: var(--nx-bg-elevated);
+  color: var(--nx-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-icon:hover {
+  color: var(--nx-emerald);
+  border-color: var(--nx-emerald);
+}
+
+/* Badges & Status Pills */
+.nx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nx-badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+}
+
+.nx-badge-warning {
+  background: rgba(245, 158, 11, 0.16);
+  color: #F59E0B;
+}
+
+.nx-badge-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+}
+
+.nx-badge-neutral {
+  background: var(--nx-bg-subtle);
+  color: var(--nx-text-secondary);
+}
+
+.nx-badge-info {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3B82F6;
+}
+
+/* Forms */
+.nx-form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--nx-text-secondary);
+  margin-bottom: 6px;
+}
+
+.nx-input,
+.nx-select,
+.nx-textarea {
+  width: 100%;
+  background: var(--nx-bg-surface);
+  color: var(--nx-text-primary);
+  border: 1px solid var(--nx-border-strong);
+  border-radius: var(--nx-radius-sm);
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  font-family: var(--nx-font-body);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nx-input::placeholder,
+.nx-textarea::placeholder {
+  color: var(--nx-text-muted);
+}
+
+.nx-input:focus,
+.nx-select:focus,
+.nx-textarea:focus {
+  border-color: var(--nx-emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  outline: none;
+}
+
+.nx-input.is-invalid,
+.nx-select.is-invalid,
+.nx-textarea.is-invalid {
+  border-color: var(--nx-danger);
+}
+
+.nx-field-error {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--nx-danger);
+  min-height: 16px;
+}
+
+/* Data Tables */
+.nx-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--nx-radius-md);
+  border: 1px solid var(--nx-border);
+}
+
+.nx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.nx-table thead th {
+  background: var(--nx-bg-elevated);
+  color: var(--nx-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--nx-border);
+  white-space: nowrap;
+}
+
+.nx-table tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--nx-border);
+  vertical-align: middle;
+}
+
+.nx-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nx-table tbody tr:hover {
+  background: var(--nx-bg-subtle);
+}
+
+.product-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--nx-bg-elevated);
+  border: 1px solid var(--nx-border);
+  flex-shrink: 0;
+}
+
+/* Pagination */
+.nx-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.nx-page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nx-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-bg-elevated);
+  color: var(--nx-text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nx-page-btn.active {
+  background: var(--nx-emerald);
+  border-color: var(--nx-emerald);
+  color: #ffffff;
+}
+
+.nx-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Skeleton Loader */
+.nx-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--nx-bg-subtle) 25%,
+    rgba(148, 163, 184, 0.16) 50%,
+    var(--nx-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: nxShimmer 1.3s infinite linear;
+}
+
+/* Empty & Error States */
+.nx-empty-state {
+  text-align: center;
+  padding: 44px 20px;
+  color: var(--nx-text-secondary);
+}
+
+.nx-empty-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--nx-emerald);
+  font-size: 1.65rem;
+}
+
+/* Toasts */
+.toast-region {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  width: calc(100vw - 32px);
+}
+
+.nx-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-bg-surface);
+  border: 1px solid var(--nx-border-strong);
+  box-shadow: var(--nx-shadow-md);
+}
+
+.nx-toast.toast-success {
+  border-left: 4px solid var(--nx-success);
+}
+
+.nx-toast.toast-error {
+  border-left: 4px solid var(--nx-danger);
+}
+
+.nx-toast.toast-warning {
+  border-left: 4px solid var(--nx-warning);
+}
+
+.nx-toast.toast-info {
+  border-left: 4px solid var(--nx-info);
+}
+
+/* Accessible Modal */
+.modal-root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(9, 13, 18, 0.72);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-root.open {
+  display: flex;
+}
+
+.nx-modal-dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--nx-bg-surface);
+  border: 1px solid var(--nx-border-strong);
+  border-radius: var(--nx-radius-lg);
+  box-shadow: var(--nx-shadow-md);
+  padding: 22px;
+}
+
+.nx-modal-dialog.modal-lg {
+  max-width: 720px;
+}
+
+/* Print Layout for Reports */
+@media print {
+  .app-sidebar,
+  .app-topbar,
+  .app-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-workspace {
+    margin-left: 0 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .nx-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
