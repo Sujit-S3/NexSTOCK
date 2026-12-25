@@ -140,10 +140,13 @@ Open **`http://localhost:5000`** in your browser.
 cd server
 npm test             # Runs Jest + Supertest + JSDOM suite against isolated MongoDB replica set
 npm run test:coverage
+npm run test:unit    # Frontend and test-safety checks; no MongoDB required
 npm run lint         # ESLint check across backend & frontend ES modules
 ```
 
-See [`TEST_REPORT.md`](TEST_REPORT.md) for verified execution results.
+Integration tests require an isolated local MongoDB replica set. Set `MONGOD_BIN` to a local executable path if `mongod` is not on PATH, or provide an explicit `MONGODB_TEST_URI` pointing to a separate local `nexstock_test` database on a running replica set. The tests clear collections, so never use a development or production database.
+
+See [`TEST_REPORT.md`](TEST_REPORT.md) for historical execution results.
 
 ---
 

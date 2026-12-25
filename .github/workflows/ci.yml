@@ -1,0 +1,78 @@
+name: NexSTOCK CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NODE_ENV: test
+      MONGODB_TEST_URI: mongodb://127.0.0.1:27019/nexstock_test_ci?replicaSet=rs0-test&directConnection=true
+      MONGODB_URI: mongodb://127.0.0.1:27019/nexstock_test_ci?replicaSet=rs0-test&directConnection=true
+      MONGODB_REQUIRE_TRANSACTIONS: 'true'
+      ALLOW_SEED_RESET: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install locked dependencies (including test tools)
+        working-directory: server
+        run: npm ci --include=dev
+      - name: Lint backend and frontend
+        working-directory: server
+        run: npm run lint
+      - name: Check JavaScript syntax
+        run: |
+          find server/src server/scripts server/tests client/js -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          node --check server/server.js
+      - name: Run database-free tests
+        working-directory: server
+        run: npm run test:unit
+      - name: Start isolated MongoDB replica set
+        run: |
+          set -euo pipefail
+          docker run --detach --name nexstock-ci-mongo \
+            --publish 127.0.0.1:27019:27019 \
+            mongo:8.0@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c \
+            --port 27019 --replSet rs0-test --bind_ip_all
+          # Wait for mongod before initiating the single-member test replica set.
+          for attempt in {1..60}; do
+            if docker exec nexstock-ci-mongo mongosh --quiet --port 27019 --eval 'quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)' >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+          docker exec nexstock-ci-mongo mongosh --quiet --port 27019 --eval 'quit(rs.initiate({_id:"rs0-test",members:[{_id:0,host:"127.0.0.1:27019"}]}).ok === 1 ? 0 : 1)'
+          # Standalone mode is not sufficient: transactions require an elected primary.
+          for attempt in {1..60}; do
+            if docker exec nexstock-ci-mongo mongosh --quiet --port 27019 --eval 'quit(db.hello().isWritablePrimary && db.hello().setName === "rs0-test" ? 0 : 1)' >/dev/null 2>&1; then
+              echo 'Isolated MongoDB replica set primary is ready.'
+              exit 0
+            fi
+            sleep 2
+          done
+          echo 'MongoDB replica set did not elect a primary' >&2
+          exit 1
+      - name: Run complete integration and frontend test suite
+        working-directory: server
+        run: npm test
+      - name: MongoDB diagnostics on failure
+        if: failure()
+        run: docker logs nexstock-ci-mongo || true
+      - name: Remove test database container and volumes
+        if: always()
+        run: docker rm -fv nexstock-ci-mongo || true

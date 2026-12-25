@@ -9,6 +9,7 @@
     "seed": "node scripts/seed.js",
     "seed:reset": "node scripts/seed.js --reset",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --config jest.unit.config.js",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage",
     "lint": "node -e \"const {execSync}=require('child_process');const path=require('path');execSync('node server/node_modules/eslint/bin/eslint.js server/src server/scripts server/tests server/server.js client/js',{cwd:path.resolve('..'),stdio:'inherit'})\"",
