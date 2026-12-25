@@ -1,27 +1,13 @@
 const fs = require('fs');
-const path = require('path');
-
-const TMP_ROOT = path.resolve(__dirname, '../../tmp-replset');
-const PID_FILE = path.join(TMP_ROOT, 'mongod.pid');
 
 module.exports = async function globalTeardown() {
-  let pid = global.__NEXSTOCK_MONGOD_PID__;
-  if (!pid && fs.existsSync(PID_FILE)) {
-    pid = parseInt(fs.readFileSync(PID_FILE, 'utf8'), 10);
+  const child = global.__NEXSTOCK_MONGOD_CHILD__;
+  const dbPath = global.__NEXSTOCK_MONGOD_DB_PATH__;
+  if (child && child.pid && child.exitCode === null && child.signalCode === null) {
+    await new Promise((resolve) => {
+      child.once('exit', resolve);
+      child.kill();
+    });
   }
-
-  if (pid) {
-    try {
-      process.kill(pid);
-    } catch {
-      // Ignore if already exited
-    }
-    await new Promise((r) => setTimeout(r, 700));
-  }
-
-  try {
-    fs.rmSync(TMP_ROOT, { recursive: true, force: true });
-  } catch {
-    // Ignore transient Windows handle release delay
-  }
+  if (dbPath) fs.rmSync(dbPath, { recursive: true, force: true });
 };

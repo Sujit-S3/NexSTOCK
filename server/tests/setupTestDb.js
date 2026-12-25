@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { assertIsolatedTestUri } = require('./testDbSafety');
 const { connectDB, disconnectDB, isTransactionSupported } = require('../src/config/db');
 const Category = require('../src/models/Category');
 const Supplier = require('../src/models/Supplier');
@@ -6,13 +7,21 @@ const Product = require('../src/models/Product');
 
 async function connectTestDb() {
   process.env.NODE_ENV = 'test';
-  const uri = process.env.MONGODB_TEST_URI || 'mongodb://127.0.0.1:27019/nexstock_test?replicaSet=rs0-test';
-  await connectDB(uri);
+  const uri =
+    process.env.MONGODB_TEST_URI || 'mongodb://127.0.0.1:27019/nexstock_test?replicaSet=rs0-test';
+  await connectDB(assertIsolatedTestUri(uri));
+  if (!isTransactionSupported()) {
+    await disconnectDB();
+    throw new Error('NexSTOCK integration tests require an isolated MongoDB replica set.');
+  }
   return { transactionsSupported: isTransactionSupported() };
 }
 
 async function clearTestDb() {
   if (mongoose.connection.readyState !== 1) return;
+  if (!/^nexstock_test(?:_[a-zA-Z0-9-]+)?$/.test(mongoose.connection.name)) {
+    throw new Error('Refusing to clear a database that is not explicitly named NexSTOCK test.');
+  }
   const collections = mongoose.connection.collections;
   for (const key of Object.keys(collections)) {
     await collections[key].deleteMany({});
