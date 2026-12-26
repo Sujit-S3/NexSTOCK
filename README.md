@@ -88,7 +88,7 @@ Key variables:
 - `PORT=5000`
 - `MONGODB_URI=mongodb://127.0.0.1:27017/nexstock` (or replica-set URI `mongodb://127.0.0.1:27017/nexstock?replicaSet=rs0`)
 - `MONGODB_REQUIRE_TRANSACTIONS=false` (`true` in production replica-set environments)
-- `ALLOW_SEED_RESET=true`
+- `ALLOW_SEED_RESET=false` (enable only for an explicitly disposable local database)
 
 ### 3. MongoDB Replica Set Configuration (Required for Multi-Document ACID Transactions)
 MongoDB multi-document transactions (`session.withTransaction()`) require a replica set or `mongos`:
@@ -178,3 +178,24 @@ See [`TEST_REPORT.md`](TEST_REPORT.md) for historical execution results.
 | Stock Concurrency, Rollback & Idempotency | `transactionService.js`, `middleware/idempotency.js` |
 | Validation & Centralized Error Handling | `validators/*`, `middleware/validate.js`, `middleware/errorHandler.js` |
 | Swagger, Postman, Seed & Automated Tests | `docs/openapi.js`, `postman/*`, `scripts/seed.js`, `tests/*` |
+
+## Hosted single-owner pilot (optional)
+
+The coursework workflow remains local and unauthenticated; **do not expose local/development mode to the public internet**. A hosted deployment must use the dedicated production guard. This is a private, single-owner pilot, not a multi-tenant inventory product.
+
+Create a new isolated Atlas M0 project/cluster and a database user with only `readWrite` on the database `nexstock_pilot`. Restrict Atlas access to the actual Render service's outbound IP ranges; never add public `0.0.0.0/0` access. Use a standard authenticated `mongodb+srv://` URI specifying `/nexstock_pilot` and strict TLS. Do not use a shared database or reuse another application's credentials. Do not import real supplier or customer data and do not run the seed script on the hosted pilot.
+
+Create a Render Free web service from the repository root (Node runtime; build `npm ci --prefix server --omit=dev`, start `npm start --prefix server`, health check `/health/ready`, Node 24). Set these in the private Render Environment dashboard:
+
+- `NODE_ENV=production`
+- `NEXSTOCK_HOSTED_PILOT=enabled`
+- `PILOT_ORIGIN`: exact HTTPS service origin, no trailing slash
+- `PILOT_USERNAME`: private owner username
+- `PILOT_PASSWORD`: independent randomly generated URL-safe password, at least 32 characters; save in your password manager, never commit/share it
+- `MONGODB_URI`: dedicated authenticated Atlas URI; never commit it
+- `MONGODB_REQUIRE_TRANSACTIONS=true`
+- `ALLOW_SEED_RESET=false`
+
+No default production credentials exist. The owner signs in using the browser's HTTP Basic authentication prompt. It is sent only over HTTPS; all pages, docs, API reads and writes require authentication. Writes additionally require the exact same-origin `Origin` header (include it for authorized CLI requests). No cookie or client-side storage is used for the pilot credentials. All responses are no-store and noindex. The sole unauthenticated readiness endpoint reveals only a ready boolean, and the process refuses a non-replica topology. Use synthetic records you create yourself in the private UI. Rotate the password in the private environment dashboard if needed; close the browser session to clear cached Basic authentication.
+
+Render's free compute sleeps and shares included hours; Atlas M0 may pause after inactivity and is suitable for small pilots, not business-critical inventory. Do not activate paid backups, paid networking or upgrades without explicit approval. Verify the actual service URL, readiness, owner sign-in and an isolated stock movement before sharing the pilot privately. For a publicly indexed recruiter portfolio, use a truthful project case study, not the private login or inventory endpoints.

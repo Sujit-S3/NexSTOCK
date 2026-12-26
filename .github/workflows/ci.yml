@@ -67,9 +67,12 @@ jobs:
           done
           echo 'MongoDB replica set did not elect a primary' >&2
           exit 1
-      - name: Run complete integration and frontend test suite
+      - name: Run complete integration and frontend test suite (including Chromium owner pilot)
         working-directory: server
-        run: npm test
+        run: |
+          export NEXSTOCK_CHROME=$(command -v google-chrome || command -v chromium)
+          test -x "$NEXSTOCK_CHROME"
+          npm test
       - name: MongoDB diagnostics on failure
         if: failure()
         run: docker logs nexstock-ci-mongo || true

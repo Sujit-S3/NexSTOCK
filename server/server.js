@@ -1,12 +1,16 @@
 const app = require('./src/app');
 const env = require('./src/config/env');
-const { connectDB, disconnectDB } = require('./src/config/db');
+const { connectDB, disconnectDB, isTransactionSupported } = require('./src/config/db');
 
 let server;
 
 async function startServer() {
   try {
     await connectDB(env.mongodbUri);
+    if (env.isProduction && !isTransactionSupported()) {
+      await disconnectDB();
+      throw new Error('Hosted pilot requires replica-set transactions.');
+    }
 
     server = app.listen(env.port, () => {
       console.log(
