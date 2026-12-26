@@ -7,12 +7,15 @@ const morgan = require('morgan');
 
 const env = require('./config/env');
 const apiRoutes = require('./routes');
+const { getHostedPilotConfig } = require('./config/hostedPilot');
+const { installHostedPilot } = require('./middleware/hostedPilot');
 const { apiLimiter } = require('./middleware/rateLimiter');
 const { sanitizeInput } = require('./middleware/sanitize');
 const notFoundHandler = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
+const pilot = getHostedPilotConfig(env);
 
 app.set('trust proxy', 1);
 
@@ -21,7 +24,7 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+        scriptSrc: pilot ? ["'self'", 'https://cdn.jsdelivr.net'] : ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
         styleSrc: [
           "'self'",
           "'unsafe-inline'",
@@ -29,8 +32,8 @@ app.use(
           'https://fonts.googleapis.com',
         ],
         fontSrc: ["'self'", 'https://cdn.jsdelivr.net', 'https://fonts.gstatic.com', 'data:'],
-        imgSrc: ["'self'", 'data:', 'https:', 'http:'],
-        connectSrc: ["'self'", 'http://localhost:*', 'http://127.0.0.1:*'],
+        imgSrc: pilot ? ["'self'", 'data:', 'https:'] : ["'self'", 'data:', 'https:', 'http:'],
+        connectSrc: pilot ? ["'self'"] : ["'self'", 'http://localhost:*', 'http://127.0.0.1:*'],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
       },
@@ -39,11 +42,13 @@ app.use(
   })
 );
 
+if (pilot) installHostedPilot(app, pilot);
+
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow same-origin requests (no Origin header) and allowlisted origins
-      if (!origin || env.corsOrigins.includes(origin)) {
+      if (!origin || (pilot ? origin === pilot.origin : env.corsOrigins.includes(origin))) {
         return callback(null, true);
       }
       return callback(new Error('Origin not allowed by CORS policy'));

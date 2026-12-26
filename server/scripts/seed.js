@@ -429,6 +429,9 @@ function buildReconciledTransactions(product, index) {
 }
 
 async function seed({ reset = false } = {}) {
+  if (env.isProduction || process.env.RENDER === 'true' || process.env.NEXSTOCK_HOSTED_PILOT === 'enabled') {
+    throw new Error('Seeding is disabled for hosted NexSTOCK pilots.');
+  }
   await connectDB(env.mongodbUri);
 
   const dbName = mongoose.connection.name || '';
