@@ -1,5 +1,6 @@
 const request = require('supertest');
 const https = require('https');
+const net = require('net');
 const { randomBytes } = require('crypto');
 const { mkdtempSync, readFileSync, rmSync } = require('fs');
 const { tmpdir } = require('os');
@@ -103,19 +104,32 @@ test('owner signs in through Chromium and performs same-origin inventory mutatio
   }
   const { product } = await setup.createSampleProduct({ quantity: 10 });
   const profile = join(fixture, 'chrome-profile');
+  const portServer = net.createServer();
+  await new Promise(resolve => portServer.listen(0, '127.0.0.1', resolve));
+  const port = portServer.address().port;
+  await new Promise(resolve => portServer.close(resolve));
   const child = spawn(executable, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage',
-    '--ignore-certificate-errors', '--remote-debugging-port=0', '--user-data-dir=' + profile,
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', 'about:blank'], { stdio: 'ignore' });
+    '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
+    '--ignore-certificate-errors', '--remote-debugging-port=' + port, '--remote-debugging-address=127.0.0.1',
+    '--user-data-dir=' + profile, '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+    'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let diagnostic = '';
+  child.stderr.on('data', chunk => { diagnostic = (diagnostic + chunk.toString()).slice(-2500); });
+  child.on('error', error => { diagnostic = error.message; });
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let socket;
   try {
-    let port;
-    for (let i = 0; i < 100 && !port; i++) {
-      try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; }
-      catch { await sleep(100); }
+    let pages;
+    for (let i = 0; i < 150 && !pages; i++) {
+      try {
+        const response = await globalThis.fetch('http://127.0.0.1:' + port + '/json/list');
+        const targets = await response.json();
+        if (Array.isArray(targets) && targets.some(p => p.type === 'page')) pages = targets;
+      } catch { /* browser is still starting */ }
+      if (!pages) await sleep(100);
+      if (child.exitCode !== null || child.signalCode !== null) break;
     }
-    expect(port).toBeTruthy();
-    const pages = await globalThis.fetch('http://127.0.0.1:' + port + '/json/list').then(r => r.json());
+    if (!pages) throw new Error('Chrome DevTools failed to start: ' + diagnostic);
     socket = new globalThis.WebSocket(pages.find(p => p.type === 'page').webSocketDebuggerUrl);
     await new Promise((resolve, reject) => {
       socket.addEventListener('open', resolve, { once: true });
@@ -178,7 +192,7 @@ test('owner signs in through Chromium and performs same-origin inventory mutatio
     if (socket) socket.close();
     child.kill();
     await new Promise((resolve) => {
-      if (child.exitCode !== null || child.signalCode !== null) resolve();
+      if (!child.pid || child.exitCode !== null || child.signalCode !== null) resolve();
       else child.once('exit', resolve);
     });
   }
