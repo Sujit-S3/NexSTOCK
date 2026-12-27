@@ -202,3 +202,12 @@ Render's free compute sleeps and shares included hours; Atlas M0 may pause after
 
 ---
 Personal project by Surya Sujit Sanapala — [LinkedIn](https://linkedin.com/in/surya-sujit-s-400361381)
+
+
+## Verified local walkthrough
+
+The following captures were taken from the actual application using a new loopback-only MongoDB replica set and the repository's synthetic seed records (54 products and 154 reconciled inventory transactions). They demonstrate the live REST-backed catalog and transaction audit trail, not a public hosted pilot. The hosted pilot still requires an isolated Atlas database and private configuration.
+
+![Actual local product catalog with fictional stock](docs/media/demo-products.jpg)
+
+![Actual local transaction history with fictional records](docs/media/demo-transactions.jpg)
