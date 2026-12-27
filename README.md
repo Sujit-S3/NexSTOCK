@@ -211,3 +211,13 @@ The following captures were taken from the actual application using a new loopba
 ![Actual local product catalog with fictional stock](docs/media/demo-products.jpg)
 
 ![Actual local transaction history with fictional records](docs/media/demo-transactions.jpg)
+
+### Authenticated owner walkthrough (isolated test)
+
+A second walkthrough exercised the actual owner-only HTTPS authentication middleware against a disposable local MongoDB replica set, using the same isolated fixture strategy as the repository's hosted pilot integration tests. A fictional SKU was created and edited, then the real UI posted stock-in and stock-out transactions: **0 → 12 → 9 units**, both with server-confirmed receipts. The audit history retained both movements and the product was reopened from the database. No production credentials, hosted service, or real business data were used.
+
+![New fictional SKU with zero initial stock](docs/media/owner-created-product.jpg)
+
+![Real stock-in and stock-out audit trail for the fictional SKU](docs/media/owner-stock-audit.jpg)
+
+![Persisted final balance of nine units and stock ledger](docs/media/owner-persisted-stock.jpg)
