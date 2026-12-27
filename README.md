@@ -161,7 +161,7 @@ See [`TEST_REPORT.md`](TEST_REPORT.md) for historical execution results.
 
 ## Known Limitations
 
-- **Authentication**: Intentionally omitted per Task 5 scope; designed as a local/educational demonstration platform and should not be exposed to the public internet without adding authentication & RBAC.
+- **Authentication (local mode)**: Intentionally omitted per Task 5 scope in the local/coursework workflow; that mode is a local/educational demonstration and must not be exposed to the public internet. The optional hosted pilot described below is separate: it requires the production guard, owner sign-in and an isolated database, and is a private single-owner pilot rather than a multi-tenant product with RBAC.
 - **Standalone MongoDB**: If local MongoDB runs without `--replSet`, `/api/v1/health` reports `transactionsSupported: false` and atomic conditional fallback is used instead of multi-document ACID sessions.
 
 ---
